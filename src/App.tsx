@@ -23,6 +23,7 @@ const paths: Record<string, string> = {
   home: 'M3 11l9-8 9 8 M5 10v11h14V10 M10 21v-7h4v7',
   key: 'M15 3a6 6 0 00-5 9L3 19v2h4v-3h3l3-3a6 6 0 102-12z',
   drop: 'M12 2C9 7 5 11 5 15a7 7 0 0014 0c0-4-4-8-7-13z M8 15a4 4 0 004 4',
+  phone: 'M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z',
 }
 function Icon({ name, size = 21 }: { name: string; size?: number }) {
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]} /></svg>
@@ -65,7 +66,10 @@ export default function App() {
       <div className={`${wrap} flex min-h-[76px] items-center justify-between gap-4`}>
         <a href="#top" aria-label="Sparx Cleaning Adelaide home"><Logo /></a>
         <nav aria-label="Main navigation" className="hidden items-center gap-6 md:flex lg:gap-8">{[['Services', 'services'], ['Results', 'results'], ['Reviews', 'reviews'], ['Quote', 'quote']].map(([label, id]) => <a key={id} href={`#${id}`} className="grid min-h-11 place-items-center text-sm font-bold hover:underline">{label}</a>)}</nav>
-        <a href="#quote" className={`${button} hidden bg-forest text-cream sm:inline-flex`}>Get a Free Quote <Icon name="arrow" size={16} /></a>
+        <div className="flex items-center gap-3">
+          <a href="tel:+61406352800" className="hidden items-center gap-2 text-sm font-extrabold hover:underline lg:inline-flex"><Icon name="phone" size={16} />0406 352 800</a>
+          <a href="#quote" className={`${button} hidden bg-forest text-cream sm:inline-flex`}>Get a Free Quote <Icon name="arrow" size={16} /></a>
+        </div>
       </div>
     </header>
     <main>
@@ -103,24 +107,4 @@ export default function App() {
       </div></section>
       <section className={`${wrap} py-16 lg:py-21`}><Kicker>From the neighbourhood</Kicker><h2 className={heading}>Recent Local Work</h2><div className="mt-8 grid gap-5 md:grid-cols-3">{suburbs.map((suburb, i) => <figure key={suburb} className="relative overflow-hidden rounded-2xl shadow-lg"><Photo src={`/job-${i + 2}.jpg`} alt={`Recently cleaned ${i === 1 ? 'kitchen' : 'bathroom'} in ${suburb}`} className="aspect-[1.4] w-full object-cover" /><figcaption className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-cream px-3 py-2 text-sm font-bold"><Icon name="pin" size={16} />{suburb}, SA</figcaption></figure>)}</div></section>
       <section id="reviews" className="bg-sage py-16 lg:py-21"><div className={wrap}><Kicker>Google reviews</Kicker><h2 className={heading}>Loved by Adelaide locals.</h2><div className="mt-8 grid gap-5 md:grid-cols-3">{reviews.map(([name, quote], i) => <figure key={name} className="flex flex-col rounded-2xl bg-cream p-6 shadow-lg"><div className="flex items-center justify-between"><span className="tracking-widest text-[#995306]" aria-label="5 out of 5 stars">★★★★★</span><span aria-label="Google" className="grid size-8 place-items-center rounded-full bg-sage font-extrabold">G</span></div><blockquote className="mt-4 mb-6 text-base leading-relaxed">“{quote}”</blockquote><figcaption className="mt-auto text-sm"><strong className="block">{name}</strong>{suburbs[i]}, SA</figcaption></figure>)}</div></div></section>
-      <section id="quote" className="bg-forest py-16 text-cream lg:py-21"><div className={`${wrap} grid items-start gap-10 md:grid-cols-[.85fr_1.15fr] lg:gap-20`}>
-        <div className="md:pt-6"><div className="text-gold"><Kicker>Free cleaning quote</Kicker></div><h2 className={heading}>Let’s get your home sparkling.</h2><p className="mt-5 max-w-md leading-relaxed">Tell us what needs cleaning and where you’re based. We cover Glenside, Norwood, Burnside, Unley, Toorak Gardens, Prospect and nearby suburbs.</p></div>
-        <div className="rounded-2xl bg-cream p-6 text-forest shadow-xl sm:p-8">
-          {submitted ? <div role="status"><h3 className="font-display text-3xl">Thanks, {submitted}.</h3><p className="mt-3 text-sm">Your details were captured in this preview only. Nothing was sent to Sparx Cleaning Adelaide.</p><button className={`${button} mt-5 bg-forest text-cream`} onClick={() => setSubmitted('')}>Start another quote</button></div> :
-          <form onSubmit={e => { e.preventDefault(); setSubmitted(String(new FormData(e.currentTarget).get('name')).trim() || 'there') }} className="grid gap-4 sm:grid-cols-2">
-            <h3 className="font-display text-3xl font-semibold sm:col-span-2">Request your free quote</h3>
-            <label className="text-sm font-bold">Name<input className={field} name="name" autoComplete="name" required /></label>
-            <label className="text-sm font-bold">Suburb<input className={field} name="suburb" autoComplete="address-level2" required /></label>
-            <label className="text-sm font-bold">Service Type<select className={field} required value={service} onChange={e => setService(e.target.value)}><option value="">Select a service</option>{services.map(([, , value]) => <option key={value}>{value}</option>)}</select></label>
-            <label className="text-sm font-bold">Phone or Email<input className={field} name="contact" required /></label>
-            <label className="text-sm font-bold sm:col-span-2">Notes <span className="font-normal">(optional)</span><textarea className={field} rows={3} name="notes" placeholder="Anything you’d like us to know?" /></label>
-            <p className="text-sm sm:col-span-2">Preview only. This form won’t send your details.</p>
-            <button className={`${button} bg-forest text-cream sm:col-span-2`}>Request a Free Quote <Icon name="arrow" size={17} /></button>
-          </form>}
-        </div>
-      </div></section>
-    </main>
-    <footer className={`${wrap} flex flex-wrap items-start justify-between gap-6 pt-9 pb-28 md:pb-9`}><a href="#top"><Logo /></a><div className="text-sm leading-relaxed"><p className="font-bold">11 L'Estrange St, Glenside SA 5065</p><p>Servicing Glenside, Norwood, Burnside, Unley & Greater Adelaide.</p></div></footer>
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-forest/10 bg-cream px-4 pt-3 pb-[max(.75rem,env(safe-area-inset-bottom))] md:hidden"><a href="#quote" className={`${button} w-full bg-gold text-[#173526]`}>Get Your Free Cleaning Quote <Icon name="arrow" size={17} /></a></div>
-  </div>
-}
+      <section id="quote" className="bg
