@@ -1,0 +1,11 @@
+{
+  "title": "Sparxcleaning.",
+  "description": "Find trusted residential cleaning in Adelaide’s eastern suburbs, compare services and local results, and request a free quote for regular, deep, or end-of-lease cleaning.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
